@@ -11,9 +11,10 @@ training and generating a Kaggle-format submission.
   swapped to match your number of classes, the standard transfer-learning
   pattern for detection (same idea as swapping the final layer for image
   classification, just for a detection head instead)
-  
+
 - **Proper mAP evaluation** via `torchmetrics` — mAP, mAP@50, mAP@75 computed
   every epoch on a held-out validation split
+  
 - **Image-level splitting** — all boxes belonging to one image always stay
   together on the same side of the train/val split
 - **Horizontal flip augmentation** with correct box coordinate flipping
