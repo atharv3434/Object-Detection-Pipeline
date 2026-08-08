@@ -14,9 +14,10 @@ training and generating a Kaggle-format submission.
 
 - **Proper mAP evaluation** via `torchmetrics` — mAP, mAP@50, mAP@75 computed
   every epoch on a held-out validation split
-  
+
 - **Image-level splitting** — all boxes belonging to one image always stay
   together on the same side of the train/val split
+  
 - **Horizontal flip augmentation** with correct box coordinate flipping
 - **Handles variable images-per-batch and boxes-per-image** via a custom collate
   function (detection batches can't be stacked into a single tensor like
