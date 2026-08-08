@@ -17,14 +17,17 @@ training and generating a Kaggle-format submission.
 
 - **Image-level splitting** — all boxes belonging to one image always stay
   together on the same side of the train/val split
-  
+
 - **Horizontal flip augmentation** with correct box coordinate flipping
+
 - **Handles variable images-per-batch and boxes-per-image** via a custom collate
   function (detection batches can't be stacked into a single tensor like
   classification batches can)
+
 - **Kaggle-format submission**: `image_id,PredictionString` with
   `"label score xmin ymin xmax ymax"` quadruples — the format used by real
   competitions like Global Wheat Detection
+  
 - **Tests** covering data loading/splitting, the dataset (including flip
   augmentation correctness), model factory, and a full end-to-end train→predict run
 
