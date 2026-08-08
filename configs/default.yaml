@@ -1,0 +1,47 @@
+# Default configuration for the Kaggle object detection pipeline
+
+data:
+  train_csv: "data/raw/train.csv"          # one row per box: image_id, xmin, ymin, xmax, ymax, class_id
+  test_csv: "data/raw/test.csv"            # columns: image_id (images to run inference on)
+  train_image_dir: "data/raw/train_images"
+  test_image_dir: "data/raw/test_images"
+  image_id_column: "image_id"
+  class_id_column: "class_id"              # 1-indexed; 0 is reserved for background (torchvision convention)
+  num_classes: 3                            # including the background class (so 2 real classes here)
+  val_split: 0.2
+  random_state: 42
+
+model:
+  backbone: "resnet50_fpn"                  # currently supports resnet50_fpn (torchvision's fasterrcnn_resnet50_fpn)
+  pretrained: true
+  trainable_backbone_layers: 3               # 0-5; higher = more of the backbone is fine-tuned
+  min_size: 800                              # internal resize: shorter side target (torchvision COCO default)
+  max_size: 1333                             # internal resize: longer side cap
+
+training:
+  epochs: 10
+  batch_size: 4                              # detection models are memory-heavy; keep this small
+  num_workers: 1
+  lr: 0.005
+  momentum: 0.9
+  weight_decay: 0.0005
+  scheduler: "step"                          # step | none
+  step_size: 3
+  gamma: 0.1
+  early_stopping_patience: 5
+  device: "auto"                             # auto | cpu | cuda
+
+augmentation:
+  horizontal_flip_p: 0.5
+
+inference:
+  score_threshold: 0.5                        # drop predicted boxes below this confidence
+  checkpoint_path: "checkpoints/best_model.pt"
+
+output:
+  checkpoint_dir: "checkpoints"
+  metrics_path: "checkpoints/metrics.json"
+  submission_path: "submissions/submission.csv"
+
+logging:
+  level: "INFO"
